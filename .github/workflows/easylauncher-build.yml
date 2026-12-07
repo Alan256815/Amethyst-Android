@@ -1,0 +1,60 @@
+name: EasyLauncher Debug APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          submodules: recursive
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Get JRE 8
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: app_pojavlauncher/src/main/assets/components/jre
+          workflow_conclusion: completed
+          repo: AngelAuraMC/angelauramc-openjdk-build
+          branch: buildjre8
+          name: jre8-pojav
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+          gradle-version: '9.6.1'
+
+      - name: Prepare project
+        run: |
+          ./scripts/languagelist_updater.sh
+          mkdir -p out
+
+      - name: Build EasyLauncher debug APK
+        run: gradle :app_pojavlauncher:assembleDebug
+
+      - name: Collect APK
+        run: |
+          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/EasyLauncher-debug.apk
+          sha256sum out/EasyLauncher-debug.apk > out/SHA256SUMS.txt
+
+      - name: Upload EasyLauncher APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EasyLauncher-debug-APK
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
