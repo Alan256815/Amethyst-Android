@@ -1,4 +1,5 @@
 name: EasyLauncher Debug APK
+run-name: EasyLauncher ${{ github.ref_name }} #${{ github.run_number }}
 
 on:
   workflow_dispatch:
@@ -48,13 +49,13 @@ jobs:
 
       - name: Collect APK
         run: |
-          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/EasyLauncher-debug.apk
-          sha256sum out/EasyLauncher-debug.apk > out/SHA256SUMS.txt
+          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/EasyLauncher-${GITHUB_RUN_NUMBER}.apk
+          sha256sum out/EasyLauncher-${GITHUB_RUN_NUMBER}.apk > out/SHA256SUMS.txt
 
       - name: Upload EasyLauncher APK
         uses: actions/upload-artifact@v4
         with:
-          name: EasyLauncher-debug-APK
+          name: EasyLauncher-${{ github.ref_name }}-run-${{ github.run_number }}
           path: out/*
           if-no-files-found: error
           retention-days: 14
