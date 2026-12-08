@@ -20,3 +20,6 @@ Pushes to `easylauncher/bootstrap` use the repository's Android CI workflow. The
 ## Upstream project and licensing
 
 EasyLauncher is based on [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android). Preserve all upstream copyright notices, license files, and third-party notices. Review the applicable licenses before distributing modified builds.
+
+
+A debug APK build is automatically triggered when commits are pushed to this bootstrap branch.
