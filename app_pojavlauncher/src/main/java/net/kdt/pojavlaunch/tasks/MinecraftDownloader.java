@@ -302,17 +302,14 @@ public class MinecraftDownloader {
                                   long size, boolean skipIfFailed) throws IOException {
         FileUtils.ensureParentDirectory(targetFile);
         mTotalFileCount++;
-        // Only attempt to check size if we still use the size counter and didn't switch to file counter.
-        if(size <= 0 && !mUseFileCounter) {
-            size = DownloadMirror.getContentLengthMirrored(downloadClass, url);
-        }
-        if(size < 0) {
-            // If we were unable to get the content length ourselves, we automatically fall back
-            // to tracking the progress using the file counter.
+        // Do not issue a separate HTTP HEAD request for every library with an unknown size.
+        // Those requests used to run sequentially before the parallel download pool started,
+        // adding noticeable startup delay on mobile networks. Track progress by file count instead.
+        if(size <= 0) {
             size = 0;
             mUseFileCounter = true;
-            Log.i("MinecraftDownloader", "Failed to determine size of "+targetFile.getName()+", switching to file counter");
-        }else {
+            Log.i("MinecraftDownloader", "Unknown size for "+targetFile.getName()+", switching to file counter");
+        } else {
             mTotalSize += size;
         }
         mScheduledDownloadTasks.add(
@@ -436,7 +433,7 @@ public class MinecraftDownloader {
     private static byte[] getLocalBuffer() {
         byte[] tlb = sThreadLocalDownloadBuffer.get();
         if(tlb != null) return tlb;
-        tlb = new byte[32768];
+        tlb = new byte[65536];
         sThreadLocalDownloadBuffer.set(tlb);
         return tlb;
     }
