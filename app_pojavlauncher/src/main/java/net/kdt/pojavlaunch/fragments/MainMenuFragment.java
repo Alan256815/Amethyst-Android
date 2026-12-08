@@ -25,6 +25,7 @@ import com.kdt.mcgui.mcVersionSpinner;
 
 import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -52,6 +53,7 @@ public class MainMenuFragment extends Fragment {
         Button mNewsButton = view.findViewById(R.id.news_button);
         Button mDiscordButton = view.findViewById(R.id.discord_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        Button mControlSettingsButton = view.findViewById(R.id.control_settings_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
@@ -68,6 +70,8 @@ public class MainMenuFragment extends Fragment {
                 .show());
         mCustomControlButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
                 LauncherPreferenceVideoFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
+        mControlSettingsButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                LauncherPreferenceControlFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
         if (hasOnlineProfile()) {
             mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
             mInstallJarButton.setOnLongClickListener(v -> {
