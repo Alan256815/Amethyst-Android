@@ -72,13 +72,11 @@ public class MainMenuFragment extends Fragment {
                 LauncherPreferenceVideoFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
         mControlSettingsButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
                 LauncherPreferenceControlFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
-        if (hasOnlineProfile()) {
-            mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
-            mInstallJarButton.setOnLongClickListener(v -> {
-                runInstallerWithConfirmation(true);
-                return true;
-            });
-        } else mInstallJarButton.setOnClickListener(v -> hasNoOnlineProfileDialog(requireActivity()));
+        mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
+        mInstallJarButton.setOnLongClickListener(v -> {
+            runInstallerWithConfirmation(true);
+            return true;
+        });
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> {
@@ -114,13 +112,14 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void showModsImportOptions() {
-        String[] options = {"Выбрать файл мода (.jar)", "Выбрать сборку (.zip / .mrpack)"};
+        String[] options = {"Выбрать файл мода (.jar)", "Выбрать сборку (.zip / .mrpack)", "Скачать и установить Forge"};
         new AlertDialog.Builder(requireContext())
                 .setTitle("Mods (AI) — загрузка")
                 .setItems(options, (dialog, which) -> {
                     LauncherActivity activity = (LauncherActivity) requireActivity();
                     if (which == 0) activity.modInstallerLauncher.launch(null);
-                    else activity.modpackImportLauncher.launch(null);
+                    else if (which == 1) activity.modpackImportLauncher.launch(null);
+                    else Tools.swapFragment(requireActivity(), ForgeInstallFragment.class, ForgeInstallFragment.TAG, null);
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
