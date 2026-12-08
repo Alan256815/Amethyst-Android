@@ -23,7 +23,8 @@ import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.mcVersionSpinner;
 
-import net.kdt.pojavlaunch.CustomControlsActivity;
+import net.kdt.pojavlaunch.LauncherActivity;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -59,9 +60,14 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
-        mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
-        mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
-        mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
+        mNewsButton.setOnClickListener(v -> showModsImportOptions());
+        mDiscordButton.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
+                .setTitle("Скины")
+                .setMessage("Раздел скинов пока готовится. Импорт PNG, сохранение и 3D-просмотр будут добавлены отдельно.")
+                .setPositiveButton(android.R.string.ok, null)
+                .show());
+        mCustomControlButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                LauncherPreferenceFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
         if (hasOnlineProfile()) {
             mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
             mInstallJarButton.setOnLongClickListener(v -> {
@@ -101,6 +107,19 @@ public class MainMenuFragment extends Fragment {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+    }
+
+    private void showModsImportOptions() {
+        String[] options = {"Загрузить мод (.jar)", "Загрузить сборку (.zip / .mrpack)"};
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Mods (AI)")
+                .setItems(options, (dialog, which) -> {
+                    LauncherActivity activity = (LauncherActivity) requireActivity();
+                    if (which == 0) activity.modInstallerLauncher.launch(null);
+                    else activity.modpackImportLauncher.launch(null);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private File getCurrentProfileDirectory() {
