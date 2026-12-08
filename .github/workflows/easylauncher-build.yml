@@ -3,6 +3,9 @@ run-name: EasyLauncher ${{ github.ref_name }} #${{ github.run_number }}
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - easylauncher-bootstrap
 
 permissions:
   contents: read
