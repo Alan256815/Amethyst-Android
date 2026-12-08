@@ -24,7 +24,7 @@ import androidx.fragment.app.Fragment;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import net.kdt.pojavlaunch.LauncherActivity;
-import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -63,11 +63,11 @@ public class MainMenuFragment extends Fragment {
         mNewsButton.setOnClickListener(v -> showModsImportOptions());
         mDiscordButton.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
                 .setTitle("Скины")
-                .setMessage("Раздел скинов пока готовится. Импорт PNG, сохранение и 3D-просмотр будут добавлены отдельно.")
+                .setMessage("Раздел скинов пока готовится. Импорт PNG, сохранение и 3D-просмотр ещё не подключены.")
                 .setPositiveButton(android.R.string.ok, null)
                 .show());
         mCustomControlButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
-                LauncherPreferenceFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
+                LauncherPreferenceVideoFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null));
         if (hasOnlineProfile()) {
             mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
             mInstallJarButton.setOnLongClickListener(v -> {
@@ -110,9 +110,9 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void showModsImportOptions() {
-        String[] options = {"Загрузить мод (.jar)", "Загрузить сборку (.zip / .mrpack)"};
+        String[] options = {"Выбрать файл мода (.jar)", "Выбрать сборку (.zip / .mrpack)"};
         new AlertDialog.Builder(requireContext())
-                .setTitle("Mods (AI)")
+                .setTitle("Mods (AI) — загрузка")
                 .setItems(options, (dialog, which) -> {
                     LauncherActivity activity = (LauncherActivity) requireActivity();
                     if (which == 0) activity.modInstallerLauncher.launch(null);
