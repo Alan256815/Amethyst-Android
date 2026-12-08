@@ -53,14 +53,14 @@
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/news_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
+        android:layout_height="@dimen/_46sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@drawable/ic_menu_news"
+        android:drawableStart="@drawable/ic_add_modded"
         android:paddingStart="@dimen/_8sdp"
-        android:text="@string/mcl_tab_wiki"
-        android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_10ssp"
+        android:text="Mods (AI)"
+        android:textColor="#FF39FF14"
+        android:textSize="@dimen/_11ssp"
         app:layout_constraintTop_toBottomOf="@id/easylauncher_subtitle"
         app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -68,14 +68,14 @@
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/discord_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_height="@dimen/_46sdp"
+        android:layout_marginTop="@dimen/_6sdp"
         android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@drawable/ic_discord"
+        android:drawableStart="@drawable/ic_menu_news"
         android:paddingStart="@dimen/_8sdp"
-        android:text="@string/mcl_button_discord"
+        android:text="Скины"
         android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_10ssp"
+        android:textSize="@dimen/_11ssp"
         app:layout_constraintTop_toBottomOf="@id/news_button"
         app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -83,62 +83,23 @@
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/custom_control_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_height="@dimen/_46sdp"
+        android:layout_marginTop="@dimen/_6sdp"
         android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@drawable/ic_menu_custom_controls"
+        android:drawableStart="@drawable/ic_menu_settings"
         android:paddingStart="@dimen/_8sdp"
-        android:text="@string/mcl_option_customcontrol"
+        android:text="Настройки графики"
         android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_9ssp"
+        android:textSize="@dimen/_11ssp"
         app:layout_constraintTop_toBottomOf="@id/discord_button"
         app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <com.kdt.mcgui.LauncherMenuButton
-        android:id="@+id/install_jar_button"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginTop="@dimen/_5sdp"
-        android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@drawable/ic_menu_install_jar"
-        android:paddingStart="@dimen/_8sdp"
-        android:text="@string/main_install_jar_file"
-        android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_9ssp"
-        app:layout_constraintTop_toBottomOf="@id/custom_control_button"
-        app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
-        app:layout_constraintEnd_toEndOf="parent"/>
+    <com.kdt.mcgui.LauncherMenuButton android:id="@+id/install_jar_button" android:layout_width="0dp" android:layout_height="1dp" android:visibility="gone"/>
 
-    <com.kdt.mcgui.LauncherMenuButton
-        android:id="@+id/share_logs_button"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginTop="@dimen/_5sdp"
-        android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@android:drawable/ic_menu_share"
-        android:paddingStart="@dimen/_8sdp"
-        android:text="@string/main_share_logs"
-        android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_9ssp"
-        app:layout_constraintTop_toBottomOf="@id/install_jar_button"
-        app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
-        app:layout_constraintEnd_toEndOf="parent"/>
+    <com.kdt.mcgui.LauncherMenuButton android:id="@+id/share_logs_button" android:layout_width="0dp" android:layout_height="1dp" android:visibility="gone"/>
 
-    <com.kdt.mcgui.LauncherMenuButton
-        android:id="@+id/open_files_button"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginTop="@dimen/_5sdp"
-        android:background="@drawable/easylauncher_menu_button_bg"
-        android:drawableStart="@drawable/ic_folder"
-        android:paddingStart="@dimen/_8sdp"
-        android:text="@string/mcl_button_open_directory"
-        android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_9ssp"
-        app:layout_constraintTop_toBottomOf="@id/share_logs_button"
-        app:layout_constraintStart_toStartOf="@id/easylauncher_menu_start"
-        app:layout_constraintEnd_toEndOf="parent"/>
+    <com.kdt.mcgui.LauncherMenuButton android:id="@+id/open_files_button" android:layout_width="0dp" android:layout_height="1dp" android:visibility="gone"/>
 
     <com.kdt.mcgui.mcVersionSpinner
         android:id="@+id/mc_version_spinner"
